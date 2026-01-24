@@ -15,13 +15,16 @@ import lombok.Setter;
 public class UserEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id; // Use Long (Wrapper)
-    
-    private String nome; // Se o nome da coluna é igual ao atributo, @Column é opcional
+    private Long id; 
+
+    @Column(unique = true, nullable = false)
+    private String nome;
+
+    @Column(unique = true, nullable = false)
     private String email;
 
-    @Column(name = "senha_hash")
-    private String senhaHash; // Use camelCase no Java, o Hibernate converte para snake_case no banco
+    @Column(name = "senha_hash", nullable = false)
+    private String senhaHash;
 
     private int ativo;
 
