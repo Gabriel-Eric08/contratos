@@ -1,15 +1,17 @@
-package com.secmulher.contratos.usecase;
+package com.secmulher.contratos.usecase.cargo;
+
+import java.util.List;
 import org.springframework.stereotype.Service;
+import com.secmulher.contratos.domain.model.Cargo;
 import com.secmulher.contratos.domain.repository.CargoRepository;
 import lombok.RequiredArgsConstructor;
-import com.secmulher.contratos.domain.model.Cargo;
 
 @Service
 @RequiredArgsConstructor
-public class RegisterCargoUseCase {
+public class FindAllCargosUseCase {
     private final CargoRepository cargoRepository;
 
-    public Cargo registerCargo(Cargo cargo) {
-        return cargoRepository.save(cargo);
+    public List<Cargo> findAll(){
+        return cargoRepository.findAll();
     }
 }

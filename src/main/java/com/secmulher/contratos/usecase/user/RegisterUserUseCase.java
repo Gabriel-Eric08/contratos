@@ -1,4 +1,4 @@
-package com.secmulher.contratos.usecase;
+package com.secmulher.contratos.usecase.user;
 
 import org.springframework.stereotype.Service;
 import lombok.RequiredArgsConstructor;

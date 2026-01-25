@@ -1,5 +1,7 @@
 package com.secmulher.contratos.infrastructure.persistence.adapter;
 
+import java.util.List;
+
 import org.springframework.stereotype.Component;
 
 import com.secmulher.contratos.domain.model.Cargo;
@@ -24,5 +26,20 @@ public class CargoPersistenceRepository implements CargoRepository {
         CargoEntity savedEntity = jpaCargoRepository.save(cargoEntity);
         cargo.setId(savedEntity.getId());
         return cargo;
+    }
+
+    @Override
+    public List<Cargo> findAll() {
+        List<CargoEntity> entities = jpaCargoRepository.findAll();
+        List<Cargo> cargos = entities.stream().map(entity ->{
+            Cargo cargo = new Cargo();
+            cargo.setDescricao(entity.getDescricao());
+            cargo.setId(entity.getId());
+            cargo.setNome(entity.getNome());
+            cargo.setSistema_id(entity.getSistema_id());
+            return cargo;
+        }).toList();
+
+        return cargos;
     }
 }

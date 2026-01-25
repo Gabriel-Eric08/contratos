@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.secmulher.contratos.api.dto.UserRequest;
 import com.secmulher.contratos.domain.model.User;
-import com.secmulher.contratos.usecase.RegisterUserUseCase;
+import com.secmulher.contratos.usecase.user.RegisterUserUseCase;
 
 import lombok.RequiredArgsConstructor;
 
@@ -33,4 +33,5 @@ public class UserController {
 
         return ResponseEntity.ok("User registered successfully");
     }
+
 }
